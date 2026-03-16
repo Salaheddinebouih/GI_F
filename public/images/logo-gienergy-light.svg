@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" width="200" height="60">
+  <!-- Sun/Energy Icon -->
+  <circle cx="30" cy="30" r="12" fill="#FCD34D" opacity="0.2"/>
+  <circle cx="30" cy="30" r="8" fill="#FCD34D"/>
+  <!-- Sun rays -->
+  <g stroke="#FCD34D" stroke-width="2" stroke-linecap="round">
+    <line x1="30" y1="12" x2="30" y2="18"/>
+    <line x1="30" y1="42" x2="30" y2="48"/>
+    <line x1="12" y1="30" x2="18" y2="30"/>
+    <line x1="42" y1="30" x2="48" y2="30"/>
+    <line x1="17" y1="17" x2="21" y2="21"/>
+    <line x1="39" y1="39" x2="43" y2="43"/>
+    <line x1="17" y1="43" x2="21" y2="39"/>
+    <line x1="39" y1="21" x2="43" y2="17"/>
+  </g>
+  
+  <!-- Text "GI Energy" -->
+  <text x="60" y="28" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#FFFFFF">GI</text>
+  <text x="60" y="45" font-family="Arial, sans-serif" font-size="14" font-weight="normal" fill="#E5E7EB">Energy</text>
+</svg>

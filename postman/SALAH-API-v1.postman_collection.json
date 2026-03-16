@@ -1,0 +1,144 @@
+{
+  "info": {
+    "_postman_id": "d49d7433-00f6-4ca7-8f7a-011c574f8bc2",
+    "name": "SALAH API v1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Collection de test pour les endpoints API v1 du projet SALAH."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "pageSlug",
+      "value": "home"
+    },
+    {
+      "key": "projectSlug",
+      "value": "mon-projet"
+    },
+    {
+      "key": "articleSlug",
+      "value": "mon-article"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET Menu",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/menu",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "menu"
+          ]
+        },
+        "description": "Récupère le menu principal."
+      },
+      "response": []
+    },
+    {
+      "name": "GET Page by Slug",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/pages/{{pageSlug}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "pages",
+            "{{pageSlug}}"
+          ]
+        },
+        "description": "Slugs supportés: home, about, solutions, projects, actualites, contact."
+      },
+      "response": []
+    },
+    {
+      "name": "GET Project by Slug",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects/{{projectSlug}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "projects",
+            "{{projectSlug}}"
+          ]
+        },
+        "description": "Récupère un projet actif par slug."
+      },
+      "response": []
+    },
+    {
+      "name": "GET Article by Slug",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/articles/{{articleSlug}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "articles",
+            "{{articleSlug}}"
+          ]
+        },
+        "description": "Récupère un article actif (table news) par slug."
+      },
+      "response": []
+    },
+    {
+      "name": "POST Contact",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"phone\": \"+212600000000\",\n  \"subject\": \"Demande d'information\",\n  \"message\": \"Bonjour, je souhaite en savoir plus sur vos services.\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/contact",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "contact"
+          ]
+        },
+        "description": "Crée un nouveau message de contact."
+      },
+      "response": []
+    }
+  ]
+}

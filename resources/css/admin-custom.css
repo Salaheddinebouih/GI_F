@@ -1,0 +1,534 @@
+/* ===================================
+   GI Energy Backoffice - Design Moderne
+   =================================== */
+
+/* --- ARRIÈRE-PLAN GLOBAL AVEC IMAGE --- */
+.fi-body {
+    background-image: url('https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=2072&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Overlay pour rendre l'image plus subtile et lisible */
+.fi-body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, 
+        rgba(255, 255, 255, 0.96) 0%, 
+        rgba(254, 249, 235, 0.95) 50%, 
+        rgba(255, 251, 235, 0.96) 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Alternative: Si vous voulez utiliser votre propre image, décommentez ci-dessous et commentez l'URL Unsplash */
+/* 
+.fi-body {
+    background-image: url('/images/solar-panels-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+*/
+
+.dark .fi-body {
+    background-image: url('https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=2072&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.dark .fi-body::before {
+    background: linear-gradient(135deg, 
+        rgba(15, 23, 42, 0.93) 0%, 
+        rgba(30, 41, 59, 0.90) 50%, 
+        rgba(51, 65, 85, 0.92) 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* --- SIDEBAR ÉLÉGANTE --- */
+.fi-sidebar {
+    background: linear-gradient(180deg, 
+        rgba(255, 255, 255, 0.98) 0%, 
+        rgba(254, 252, 247, 0.98) 100%) !important;
+    backdrop-filter: blur(30px) saturate(180%);
+    border-right: 2px solid rgba(245, 158, 11, 0.3) !important;
+    box-shadow: 4px 0 30px rgba(245, 158, 11, 0.1);
+}
+
+.dark .fi-sidebar {
+    background: linear-gradient(180deg, 
+        rgba(15, 23, 42, 0.98) 0%, 
+        rgba(20, 28, 48, 0.98) 100%) !important;
+    border-right: 2px solid rgba(251, 191, 36, 0.2) !important;
+}
+
+/* Items de navigation */
+.fi-sidebar-item-button {
+    border-radius: 12px !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin: 6px 12px;
+    padding: 12px 16px !important;
+    font-weight: 500 !important;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Effet hover - Dégradé orange/bleu énergétique */
+.fi-sidebar-item-button:hover {
+    background: linear-gradient(135deg, 
+        rgba(59, 130, 246, 0.12), 
+        rgba(245, 158, 11, 0.12)) !important;
+    transform: translateX(4px);
+    box-shadow: 0 4px 16px rgba(245, 158, 11, 0.25);
+}
+
+.fi-sidebar-item-button:hover::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, #3b82f6, #f59e0b);
+    border-radius: 0 4px 4px 0;
+}
+
+/* Item actif - Dégradé bleu/orange */
+.fi-sidebar-item-button.fi-active {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 50%, #f59e0b 100%) !important;
+    color: white !important;
+    box-shadow: 
+        0 8px 20px rgba(59, 130, 246, 0.3),
+        0 4px 12px rgba(245, 158, 11, 0.2);
+    font-weight: 600 !important;
+}
+
+.fi-sidebar-item-button.fi-active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: linear-gradient(180deg, #fbbf24, #f59e0b);
+    border-radius: 0 4px 4px 0;
+    box-shadow: 0 0 15px rgba(251, 191, 36, 0.6);
+}
+
+/* Icônes des items */
+.fi-sidebar-item-button .fi-sidebar-item-icon {
+    color: #3b82f6 !important;
+    transition: all 0.3s ease;
+}
+
+.fi-sidebar-item-button:hover .fi-sidebar-item-icon {
+    color: #f59e0b !important;
+    transform: scale(1.1);
+}
+
+.fi-sidebar-item-button.fi-active .fi-sidebar-item-icon {
+    color: white !important;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+/* Labels des items */
+.fi-sidebar-item-label {
+    font-size: 0.95rem !important;
+    letter-spacing: 0.01em;
+}
+
+/* Badge de notification (ex: 5 contacts) */
+.fi-sidebar-item-badge {
+    background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+    color: white !important;
+    font-weight: 700 !important;
+    padding: 4px 10px !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+    animation: pulse-badge 2s infinite;
+}
+
+@keyframes pulse-badge {
+    0%, 100% {
+        box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 6px 20px rgba(239, 68, 68, 0.6);
+        transform: scale(1.05);
+    }
+}
+
+/* Logo */
+.fi-sidebar-header {
+    padding: 24px !important;
+    border-bottom: 2px solid transparent;
+    background: linear-gradient(135deg, 
+        rgba(59, 130, 246, 0.05), 
+        rgba(245, 158, 11, 0.05));
+    border-bottom: 2px solid rgba(245, 158, 11, 0.2) !important;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.08);
+}
+
+.fi-logo {
+    filter: drop-shadow(0 4px 12px rgba(59, 130, 246, 0.3));
+    transition: all 0.4s ease;
+}
+
+.fi-logo:hover {
+    transform: scale(1.08) rotate(2deg);
+    filter: drop-shadow(0 6px 16px rgba(245, 158, 11, 0.5));
+}
+
+/* Nom de la marque */
+.fi-sidebar-header .fi-sidebar-brand {
+    font-weight: 700 !important;
+    font-size: 1.25rem !important;
+    background: linear-gradient(135deg, #3b82f6, #f59e0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 0.02em;
+}
+
+/* --- HEADER/TOPBAR --- */
+.fi-topbar {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(25px) saturate(180%);
+    border-bottom: 2px solid rgba(59, 130, 246, 0.15) !important;
+    box-shadow: 
+        0 4px 20px rgba(59, 130, 246, 0.06),
+        0 2px 8px rgba(245, 158, 11, 0.04);
+}
+
+.dark .fi-topbar {
+    background: rgba(15, 23, 42, 0.95) !important;
+    border-bottom: 2px solid rgba(251, 191, 36, 0.2) !important;
+}
+
+/* --- CARTES ET SECTIONS --- */
+.fi-section,
+.fi-fo-component-ctn,
+.fi-fo-tabs {
+    background: rgba(255, 255, 255, 0.98) !important;
+    backdrop-filter: blur(20px) saturate(180%);
+    border: 2px solid rgba(59, 130, 246, 0.15) !important;
+    border-radius: 16px !important;
+    box-shadow: 
+        0 10px 30px -5px rgba(59, 130, 246, 0.08),
+        0 8px 15px -6px rgba(245, 158, 11, 0.06) !important;
+    transition: all 0.3s ease;
+}
+
+.dark .fi-section,
+.dark .fi-fo-component-ctn,
+.dark .fi-fo-tabs {
+    background: rgba(15, 23, 42, 0.98) !important;
+    border: 2px solid rgba(251, 191, 36, 0.25) !important;
+}
+
+.fi-section:hover {
+    transform: translateY(-3px);
+    box-shadow: 
+        0 20px 40px -8px rgba(59, 130, 246, 0.15),
+        0 12px 20px -8px rgba(245, 158, 11, 0.12) !important;
+    border-color: rgba(245, 158, 11, 0.3) !important;
+}
+
+/* Titres de section */
+.fi-section-header-heading {
+    background: linear-gradient(135deg, #3b82f6, #f59e0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700 !important;
+    font-size: 1.1rem !important;
+}
+
+/* --- STATISTIQUES (Widgets) --- */
+.fi-wi-stats-overview-card {
+    background: rgba(255, 255, 255, 0.98) !important;
+    backdrop-filter: blur(20px);
+    border: 2px solid rgba(59, 130, 246, 0.15) !important;
+    border-radius: 16px !important;
+    box-shadow: 
+        0 10px 30px -5px rgba(59, 130, 246, 0.08),
+        0 8px 15px -6px rgba(245, 158, 11, 0.06) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    position: relative;
+}
+
+.fi-wi-stats-overview-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #3b82f6, #2563eb, #f59e0b, #ea580c);
+}
+
+.dark .fi-wi-stats-overview-card {
+    background: rgba(15, 23, 42, 0.98) !important;
+    border: 2px solid rgba(251, 191, 36, 0.25) !important;
+}
+
+.fi-wi-stats-overview-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 
+        0 20px 45px -10px rgba(59, 130, 246, 0.2),
+        0 12px 20px -8px rgba(245, 158, 11, 0.15) !important;
+    border-color: rgba(245, 158, 11, 0.35) !important;
+}
+
+/* --- TABLEAUX --- */
+.fi-ta-table {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(251, 191, 36, 0.15) !important;
+    border-radius: 16px !important;
+    overflow: hidden;
+}
+
+.dark .fi-ta-table {
+    background: rgba(15, 23, 42, 0.95) !important;
+    border: 1px solid rgba(251, 191, 36, 0.2) !important;
+}
+
+.fi-ta-header-cell {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.08), rgba(245, 158, 11, 0.08)) !important;
+    font-weight: 600 !important;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    padding: 16px !important;
+}
+
+.fi-ta-row {
+    transition: all 0.2s ease;
+}
+
+.fi-ta-row:hover {
+    background: linear-gradient(90deg, rgba(251, 191, 36, 0.05), rgba(245, 158, 11, 0.05)) !important;
+}
+
+/* --- FORMULAIRES --- */
+.fi-fo-field-wrp {
+    transition: all 0.2s ease;
+}
+
+.fi-input,
+.fi-select,
+.fi-textarea {
+    border-radius: 10px !important;
+    border: 2px solid rgba(251, 191, 36, 0.2) !important;
+    background: rgba(255, 255, 255, 0.8) !important;
+    transition: all 0.3s ease;
+}
+
+.dark .fi-input,
+.dark .fi-select,
+.dark .fi-textarea {
+    background: rgba(15, 23, 42, 0.8) !important;
+    border: 2px solid rgba(251, 191, 36, 0.25) !important;
+}
+
+.fi-input:focus,
+.fi-select:focus,
+.fi-textarea:focus {
+    border-color: #f59e0b !important;
+    box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.15) !important;
+    transform: translateY(-1px);
+}
+
+/* Labels */
+.fi-fo-field-wrp-label {
+    font-weight: 600 !important;
+    color: #78350f !important;
+    margin-bottom: 8px !important;
+}
+
+.dark .fi-fo-field-wrp-label {
+    color: #fbbf24 !important;
+}
+
+/* --- BOUTONS --- */
+.fi-btn {
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+}
+
+.fi-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+.fi-btn-primary {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b) !important;
+    border: none !important;
+}
+
+.fi-btn-primary:hover {
+    background: linear-gradient(135deg, #f59e0b, #ea580c) !important;
+    box-shadow: 0 8px 24px rgba(251, 191, 36, 0.4) !important;
+}
+
+/* Bouton Save Changes */
+button[type="submit"],
+.fi-form-actions .fi-btn {
+    background: linear-gradient(135deg, #10b981, #059669) !important;
+    color: white !important;
+    padding: 12px 32px !important;
+    font-size: 1rem !important;
+}
+
+button[type="submit"]:hover {
+    background: linear-gradient(135deg, #059669, #047857) !important;
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4) !important;
+}
+
+/* --- ONGLETS (TABS) --- */
+.fi-tabs-item {
+    border-radius: 10px !important;
+    transition: all 0.2s ease;
+    font-weight: 500 !important;
+}
+
+.fi-tabs-item:hover {
+    background: rgba(251, 191, 36, 0.1) !important;
+}
+
+.fi-tabs-item[aria-selected="true"] {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b) !important;
+    color: white !important;
+    box-shadow: 0 4px 12px rgba(251, 191, 36, 0.3);
+}
+
+/* --- BADGES --- */
+.fi-badge {
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    padding: 6px 12px !important;
+}
+
+.fi-sidebar-item-badge {
+    background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+    animation: pulse-badge 2s infinite;
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+}
+
+@keyframes pulse-badge {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+    }
+}
+
+/* --- MODALES --- */
+.fi-modal-window {
+    border-radius: 20px !important;
+    border: 2px solid rgba(251, 191, 36, 0.2) !important;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* --- NOTIFICATIONS --- */
+.fi-no-notification {
+    border-radius: 12px !important;
+    border: 2px solid transparent !important;
+    backdrop-filter: blur(10px);
+}
+
+.fi-no-notification-success {
+    background: rgba(16, 185, 129, 0.95) !important;
+    border-color: rgba(5, 150, 105, 0.5) !important;
+}
+
+.fi-no-notification-danger {
+    background: rgba(239, 68, 68, 0.95) !important;
+    border-color: rgba(220, 38, 38, 0.5) !important;
+}
+
+/* --- LOADING --- */
+.fi-loading-indicator {
+    color: #f59e0b !important;
+}
+
+/* --- SCROLLBAR PERSONNALISÉE --- */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(251, 191, 36, 0.05);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+}
+
+/* --- ANIMATIONS --- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fi-section,
+.fi-wi-stats-overview-card {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* --- AMÉLIORATION TYPOGRAPHIE --- */
+.fi-body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700 !important;
+    letter-spacing: -0.02em;
+}
+
+/* --- DASHBOARD PAGE SPÉCIFIQUE --- */
+.fi-page-dashboard .fi-section-content-ctn > div {
+    gap: 24px !important;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+    .fi-sidebar {
+        backdrop-filter: blur(40px);
+    }
+    
+    .fi-section:hover {
+        transform: none;
+    }
+}
+

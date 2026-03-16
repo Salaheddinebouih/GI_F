@@ -1,0 +1,118 @@
+{
+  "tables": [
+    {
+      "name": "users",
+      "fields": [
+        {"name": "id", "type": "bigIncrements"},
+        {"name": "name", "type": "string"},
+        {"name": "email", "type": "string"},
+        {"name": "email_verified_at", "type": "timestamp", "nullable": true},
+        {"name": "password", "type": "string"},
+        {"name": "remember_token", "type": "string", "nullable": true},
+        {"name": "created_at", "type": "timestamp", "nullable": true},
+        {"name": "updated_at", "type": "timestamp", "nullable": true}
+      ]
+    },
+    {
+      "name": "solutions",
+      "fields": [
+        {"name": "id", "type": "bigIncrements"},
+        {"name": "title", "type": "string"},
+        {"name": "slug", "type": "string", "unique": true},
+        {"name": "description", "type": "text", "nullable": true},
+        {"name": "content", "type": "longText", "nullable": true},
+        {"name": "image", "type": "string", "nullable": true},
+        {"name": "icon", "type": "string", "nullable": true},
+        {"name": "features", "type": "json", "nullable": true},
+        {"name": "order", "type": "integer", "default": 0},
+        {"name": "is_active", "type": "boolean", "default": true},
+        {"name": "created_at", "type": "timestamp", "nullable": true},
+        {"name": "updated_at", "type": "timestamp", "nullable": true}
+      ]
+    },
+    {
+      "name": "projects",
+      "fields": [
+        {"name": "id", "type": "bigIncrements"},
+        {"name": "title", "type": "string"},
+        {"name": "slug", "type": "string", "unique": true},
+        {"name": "description", "type": "text", "nullable": true},
+        {"name": "content", "type": "longText", "nullable": true},
+        {"name": "client", "type": "string", "nullable": true},
+        {"name": "location", "type": "string", "nullable": true},
+        {"name": "category", "type": "string", "nullable": true},
+        {"name": "image", "type": "string", "nullable": true},
+        {"name": "gallery", "type": "json", "nullable": true},
+        {"name": "completion_date", "type": "date", "nullable": true},
+        {"name": "order", "type": "integer", "default": 0},
+        {"name": "is_featured", "type": "boolean", "default": false},
+        {"name": "is_active", "type": "boolean", "default": true},
+        {"name": "created_at", "type": "timestamp", "nullable": true},
+        {"name": "updated_at", "type": "timestamp", "nullable": true}
+      ]
+    },
+    {
+      "name": "about_pages",
+      "fields": [
+        {"name": "id", "type": "bigIncrements"},
+        {"name": "title", "type": "string"},
+        {"name": "content", "type": "longText", "nullable": true},
+        {"name": "mission", "type": "text", "nullable": true},
+        {"name": "vision", "type": "text", "nullable": true},
+        {"name": "values", "type": "text", "nullable": true},
+        {"name": "team_section", "type": "json", "nullable": true},
+        {"name": "image", "type": "string", "nullable": true},
+        {"name": "is_active", "type": "boolean", "default": true},
+        {"name": "created_at", "type": "timestamp", "nullable": true},
+        {"name": "updated_at", "type": "timestamp", "nullable": true}
+      ]
+    },
+    {
+      "name": "home_pages",
+      "fields": [
+        {"name": "id", "type": "bigIncrements"},
+        {"name": "title", "type": "string"},
+        {"name": "content", "type": "longText", "nullable": true},
+        {"name": "meta_title", "type": "string", "nullable": true},
+        {"name": "meta_description", "type": "text", "nullable": true},
+        {"name": "is_active", "type": "boolean", "default": true},
+        {"name": "created_at", "type": "timestamp", "nullable": true},
+        {"name": "updated_at", "type": "timestamp", "nullable": true}
+      ]
+    },
+    {
+      "name": "news",
+      "fields": [
+        {"name": "id", "type": "bigIncrements"},
+        {"name": "title", "type": "string"},
+        {"name": "slug", "type": "string", "unique": true},
+        {"name": "excerpt", "type": "text", "nullable": true},
+        {"name": "content", "type": "longText", "nullable": true},
+        {"name": "image", "type": "string", "nullable": true},
+        {"name": "category", "type": "string", "nullable": true},
+        {"name": "author", "type": "string", "nullable": true},
+        {"name": "published_at", "type": "timestamp", "nullable": true},
+        {"name": "is_featured", "type": "boolean", "default": false},
+        {"name": "is_active", "type": "boolean", "default": true},
+        {"name": "created_at", "type": "timestamp", "nullable": true},
+        {"name": "updated_at", "type": "timestamp", "nullable": true}
+      ]
+    },
+    {
+      "name": "footers",
+      "fields": [
+        {"name": "id", "type": "bigIncrements"},
+        {"name": "description", "type": "text", "nullable": true},
+        {"name": "address", "type": "string", "nullable": true},
+        {"name": "phone", "type": "string", "nullable": true},
+        {"name": "email", "type": "string", "nullable": true},
+        {"name": "social_links", "type": "json", "nullable": true},
+        {"name": "quick_links", "type": "json", "nullable": true},
+        {"name": "copyright_text", "type": "string", "nullable": true},
+        {"name": "is_active", "type": "boolean", "default": true},
+        {"name": "created_at", "type": "timestamp", "nullable": true},
+        {"name": "updated_at", "type": "timestamp", "nullable": true}
+      ]
+    }
+  ]
+}
